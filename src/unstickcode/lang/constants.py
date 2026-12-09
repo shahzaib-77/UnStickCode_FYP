@@ -41,8 +41,9 @@ LIST_METHODS: tuple[str, ...] = (
 )
 
 STRING_METHODS: tuple[str, ...] = (
-    "upper", "lower", "strip", "split", "join", "replace", "find", "count",
-    "startswith", "endswith", "isdigit", "isalpha", "capitalize", "title",
+    "upper", "lower", "strip", "lstrip", "rstrip", "split", "join", "replace", "find", "count",
+    "startswith", "endswith", "isdigit", "isalpha", "isupper", "islower", "isspace",
+    "capitalize", "title",
 )
 
 TYPE_NAMES: tuple[str, ...] = ("int", "float", "str", "bool", "list")

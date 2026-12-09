@@ -118,9 +118,10 @@ functions defined anywhere in the file.
 
 * **list**: `append(x)`, `extend(other)`, `insert(i, x)`, `pop([i])`,
   `remove(x)`, `index(x)`, `count(x)`, `reverse()`, `sort()`, `clear()`, `copy()`
-* **str**: `upper()`, `lower()`, `strip()`, `split([sep])`, `join(list)`,
-  `replace(old, new)`, `find(sub)`, `count(sub)`, `startswith(s)`,
-  `endswith(s)`, `isdigit()`, `isalpha()`, `capitalize()`, `title()`
+* **str**: `upper()`, `lower()`, `strip()`, `lstrip()`, `rstrip()`, `split([sep])`,
+  `join(list)`, `replace(old, new)`, `find(sub)`, `count(sub)`, `startswith(s)`,
+  `endswith(s)`, `isdigit()`, `isalpha()`, `isupper()`, `islower()`, `isspace()`,
+  `capitalize()`, `title()`
 
 ## 6. Execution guards
 
@@ -129,7 +130,7 @@ run is limited by:
 
 | Guard | Default | Error |
 |---|---|---|
-| Instructions executed | 5,000,000 | `StepLimitError` – "probably an infinite loop" |
+| Instructions executed | 10,000,000 (about 2 seconds) | `StepLimitError` – "probably an infinite loop" |
 | Call depth (recursion) | 1,000 frames | `RecursionError` – "missing or unreachable base case?" |
 | Output size | 200,000 characters | `OutputLimitError` |
 | List / string length | 1,000,000 items | `MemoryLimitError` |

@@ -81,9 +81,10 @@ Stable diagnostic codes:
 | `indent.unexpected` / `indent.expected` / `indent.mismatch` | indentation problems |
 | `semantic.undefined_name` | a name never defined anywhere (with suggestion) |
 | `semantic.wrong_arg_count` | call to a user function with the wrong number of args |
+| `semantic.unknown_method` | a method name that no UnStick type has (`items.push(x)`) |
 | `semantic.return_outside_function`, `semantic.break_outside_loop`, `semantic.continue_outside_loop` | |
 | `semantic.duplicate_parameter`, `semantic.global_misuse` | |
-| `warn.shadow_builtin`, `warn.unreachable_code`, `warn.infinite_loop`, `warn.useless_comparison`, `warn.function_not_called` | warnings |
+| `warn.shadow_builtin`, `warn.unreachable_code`, `warn.infinite_loop`, `warn.useless_comparison`, `warn.function_not_called`, `warn.unused_value`, `warn.no_return_value` | warnings |
 
 ### Running headless
 
@@ -92,7 +93,7 @@ run_source(source: str, inputs: list[str] | None = None, limits: Limits | None =
 
 @dataclass
 class Limits:
-    max_steps: int = 5_000_000        # VM instructions
+    max_steps: int = 10_000_000       # VM instructions (about 2 s)
     max_depth: int = 1000             # call frames
     max_output_chars: int = 200_000
     max_collection_len: int = 1_000_000
