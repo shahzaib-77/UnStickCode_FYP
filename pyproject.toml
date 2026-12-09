@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unstickcode"
+version = "0.1.0"
+description = "UnStickCode: an offline desktop IDE for guided programming learning"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "Shaeel Shahid" },
+  { name = "Muhammad Shahzaib Wajid" },
+  { name = "Muhammad Amjad Aziz Shah" },
+]
+dependencies = [
+  "PySide6>=6.7",
+  "numpy>=1.26",
+  "markdown>=3.5",
+  "vosk>=0.3.45",
+  "sounddevice>=0.4.6",
+  "pyttsx3>=2.90; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pyinstaller>=6.6"]
+train = ["torch>=2.2"]
+
+[project.scripts]
+unstickcode = "unstickcode.app:main"
+usc = "unstickcode.lang.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"*" = ["*.json", "*.md", "*.svg", "*.png", "*.ico", "*.ttf", "*.otf", "*.txt", "*.npz", "*.qss", "*.usc"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
