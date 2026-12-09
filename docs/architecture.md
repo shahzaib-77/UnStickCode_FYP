@@ -101,7 +101,8 @@ class Limits:
 @dataclass
 class RunResult:
     status: str            # "ok" | "compile_error" | "runtime_error" | "limit_exceeded" | "input_exhausted" | "stopped"
-    stdout: str
+    stdout: str            # everything the console shows: print() output and input() prompts
+    printed: str           # only print() output (input prompts excluded) – used by the grader
     diagnostics: list[Diagnostic]
     error: RuntimeErrorInfo | None     # None for "ok" and "compile_error"
     steps: int                         # instructions executed
@@ -141,7 +142,8 @@ class CallResult:
     status: str           # same values as RunResult.status
     value: object         # Python value (UnStick lists become Python lists)
     value_repr: str       # UnStick repr, e.g. "[1, 2]" or "'hi'"
-    stdout: str
+    stdout: str           # output produced during this call (prompts included)
+    printed: str          # print() output only
     error: RuntimeErrorInfo | None
     diagnostics: list[Diagnostic]
     steps: int
@@ -251,7 +253,8 @@ TestResult(test, passed, status, expected, actual, stdout, error, steps)
            # status "pass" | "fail" | "error" | "limit" | "compile_error"
 ```
 
-Output comparison ignores trailing whitespace on each line and trailing blank lines.
+Output comparison uses `printed` (so students may word their `input()` prompts
+freely) and ignores trailing whitespace on each line and trailing blank lines.
 
 ## 3. Progress storage – `unstickcode.storage`
 
@@ -327,6 +330,21 @@ tts.speak(text); tts.stop(); tts.is_speaking() -> bool
 IntentMatcher().match(text) -> IntentMatch(intent, confidence, slots)
 VoiceTutor(tutor_service, course).respond(match, ctx: VoiceContext) -> VoiceResponse(text, speak, action, payload)
 voice.status() -> SpeechStatus(stt_ready, tts_engine, missing_assets: list[str])
+```
+
+The UI talks to one Qt-free facade that runs slow work on background threads and
+reports back through callbacks (the UI marshals them to the GUI thread):
+
+```python
+from unstickcode.voice import VoiceService
+voice = VoiceService(tutor_service=None, course=None, tts_engine="auto", tts_voice=None)
+voice.status() -> SpeechStatus
+voice.start_listening(level_cb: Callable[[float], None] | None = None)   # push-to-talk pressed
+voice.stop_listening(ctx: VoiceContext, on_result: Callable[[str, VoiceResponse], None],
+                     on_error: Callable[[str], None])                    # released: STT -> intent -> response
+voice.ask_text(text: str, ctx: VoiceContext) -> VoiceResponse            # typed question, same pipeline
+voice.speak(text: str); voice.stop_speaking(); voice.is_speaking() -> bool
+voice.download_assets(on_progress: Callable[[str, float], None], on_done: Callable[[bool, str], None])
 ```
 
 Intents (bounded set): `explain_error`, `give_hint`, `explain_concept`,
